@@ -5,7 +5,7 @@ published at https://bootcamp.kualalumpurdebate.com with GitHub Pages (deployed 
 
 - `index.html` – camp landing page
 - `school-package.html` – School Package page (`international-school-package.html` redirects there)
-- `young-adults.html` – Young Adults one-day session (ages 20–35, 18, 19 or 20 Dec)
+- `young-adults.html` – redirects to the main page (the one-day Young Adults session has ended)
 - `assets/` – photos, logos and the downloadable camp pack PDF
 - `_pack/` – sources for the camp pack PDF (see below)
 

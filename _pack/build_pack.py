@@ -9,7 +9,7 @@
 Fixes applied to the schedule pages when the old wording is found
 (if the source PDF is already correct, nothing is changed):
   * "KL DEBATE CAMP" -> "KL DEBATE ORATORS CAMP" in the letter-spaced headers
-  * ages "7 to 20" / "16-20" -> "7 to 19" / "16-19"
+  * ages "7 to 20" -> "7 to 19"; "16-20" -> "16-25" (the 28-30 Dec camp is for ages 16-25 since 19/12/2026)
 
 Run `node render.js` first to produce out/brief.pdf.
 """
@@ -29,7 +29,8 @@ OUTPUT = os.path.join(ROOT, "assets", "KL-Debate-Orators-Camp-2026-Camp-Pack.pdf
 
 # Schedule pages to leave out of the pack (matched on the page text, spaces removed).
 # Little Heroes (18-20 Dec) was dropped on 19/11/2026.
-DROP_PAGES = ["SCHEDULE·LITTLEHEROES"]
+# Rising Voices (21-23 Dec) was dropped on 19/12/2026: the pack covers only Young Champions (28-30 Dec, ages 16-25).
+DROP_PAGES = ["SCHEDULE·LITTLEHEROES", "SCHEDULE·RISINGVOICES"]
 
 FONT_DIRS = [os.path.join(HERE, "fonts"), "/usr/share/fonts"]
 
@@ -107,11 +108,12 @@ def patch(doc):
                             continue
                         c2, c0 = letters[k + len(key) - 2], letters[k + len(key) - 1]
                         r = pymupdf.Rect(c2["bbox"]) | pymupdf.Rect(c0["bbox"])
+                        new_age = "25" if key.lower().startswith("ages16") else "19"  # 28-30 Dec camp: ages 16-25 since 19/12/2026
                         if "Mono" in span["font"]:
                             pitch = c0["origin"][0] - c2["origin"][0]
-                            jobs.append(("chars", r, "19", c2["origin"][0], pitch, c2["origin"][1], span))
+                            jobs.append(("chars", r, new_age, c2["origin"][0], pitch, c2["origin"][1], span))
                         else:
-                            jobs.append(("word", r, "19", c2["origin"][0], 0, c2["origin"][1], span))
+                            jobs.append(("word", r, new_age, c2["origin"][0], 0, c2["origin"][1], span))
         if not jobs:
             continue
         for _, r, *_rest in jobs:
@@ -203,7 +205,7 @@ def main():
             print("Leaving out schedule page", i + 1, "(session no longer running)")
             doc.delete_page(i)
     if replace_band(doc):
-        print("Page 1: intro and session cards replaced with the two-session version")
+        print("Page 1: intro and session cards replaced with the one-camp version")
     m = renumber(doc)
     doc.save(PATCHED, garbage=3, deflate=True)
     print("Schedule pages: %d kept, %d wording fix(es), %d number fix(es)" % (doc.page_count, n, m))

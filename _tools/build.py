@@ -215,8 +215,8 @@ main_js = r"""
   });
 })();
 """
-desc = ("Kuala Lumpur Debate Orators Camp, December 2026 at TEDOH, Kuala Lumpur: three days of public speaking, "
-        "critical thinking and debate for students aged 11 to 19.")
+desc = ("Kuala Lumpur Debate Orators Camp, 28 - 30 December 2026 at TEDOH, Kuala Lumpur: three days of public speaking, "
+        "critical thinking and debate for young students and young adults aged 16 to 25.")
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(
     page(title, desc, head, body, "", main_js, blob_names["b7ccdbf2242079eb873744563a7671cf"]))
 
@@ -231,15 +231,17 @@ open(os.path.join(OUT, "school-package.html"), "w", encoding="utf-8").write(
     page(title + " | Kuala Lumpur Debate Orators Camp", desc, head, body, "", "", blob_names["b7ccdbf2242079eb873744563a7671cf"]))
 
 # ---------------------------------------------------------------- Young Adults page
-if os.path.exists(os.path.join(SRC, "YoungAdults.dc.html")):
-    title, head, body, script = split_dc(open(os.path.join(SRC, "YoungAdults.dc.html"), encoding="utf-8").read())
-    body = fix_common(body, {"Main.dc.html": "index.html"})
-    left = re.findall(r"\{\{[^}]*\}\}|<sc-|onClick=", body)
-    assert not left, left[:5]
-    desc = ("A one-day public speaking, critical thinking and debate session for young adults aged 20 to 35: "
-            "18, 19 or 20 December 2026, 10am to 4pm, at TEDOH, Kuala Lumpur.")
-    open(os.path.join(OUT, "young-adults.html"), "w", encoding="utf-8").write(
-        page(title + " | Kuala Lumpur Debate Orators Camp", desc, head, body, "", "", blob_names["b7ccdbf2242079eb873744563a7671cf"]))
+# The one-day Young Adults session (18 - 20 Dec 2026) is over; since 19/12/2026 the site focuses on the
+# 28 - 30 Dec camp only, so young-adults.html sends visitors to the main page. The artboard stays on the canvas.
+open(os.path.join(OUT, "young-adults.html"), "w", encoding="utf-8").write("""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Kuala Lumpur Debate Orators Camp</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="index.html">
+<meta http-equiv="refresh" content="0; url=index.html">
+<script>location.replace("index.html");</script>
+</head><body><p>This session has ended. See <a href="index.html">the Kuala Lumpur Debate Orators Camp, 28 - 30 December</a>.</p></body></html>
+""")
 
 # The page used to be called international-school-package.html: keep that address working.
 open(os.path.join(OUT, "international-school-package.html"), "w", encoding="utf-8").write("""<!doctype html>

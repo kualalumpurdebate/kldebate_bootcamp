@@ -5,7 +5,7 @@
 <title>Schedule page 1 – intro and session cards (two sessions)</title>
 <!--
   Replaces the intro paragraph and the session cards on page 1 of schedule-source.pdf
-  (the band from y=116pt to y=404pt), now that Little Heroes (18-20 Dec) is no longer running.
+  (the band from y=116pt to y=404pt). Since 19/12/2026 only the 28 - 30 Dec camp (ages 16 - 25) runs.
   build_pack.py drops this band onto page 1 when the source page still shows Little Heroes.
 -->
 <style>
@@ -18,7 +18,21 @@
 html,body{margin:0;padding:0}
 body{width:595.92pt;height:288pt;background:#F5F5FA;position:relative;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .intro{position:absolute;left:45pt;top:1.5pt;width:503pt;margin:0;font-family:"Int";font-size:9.8pt;line-height:15.6pt;color:#4B4F68}
-.cards{position:absolute;left:45pt;top:57.2pt;width:504.8pt;height:227.3pt;display:grid;grid-template-columns:1fr 1fr;gap:9.8pt}
+.cards{position:absolute;left:45pt;top:57.2pt;width:504.8pt;height:227.3pt;display:grid;grid-template-columns:1fr;gap:9.8pt}
+.card.one{display:grid;grid-template-columns:1.1fr 1fr;column-gap:22pt;align-content:start}
+.card.one .col{display:flex;flex-direction:column}
+.card.one .more{margin-top:12pt}
+.card.one{padding:20pt 22pt 18pt}
+.card.one .lab{font-size:7.6pt}
+.card.one .name{font-size:21pt;margin-top:5pt}
+.card.one .ages{font-size:10.5pt;margin-top:2pt}
+.card.one .date{font-size:21pt;margin-top:12pt}
+.card.one .rule{margin:12pt 0 11pt}
+.card.one .desc{font-size:9.8pt;line-height:15pt}
+.card.one .days{gap:14pt;margin-top:14pt}
+.card.one .days li{font-size:11.5pt;gap:10pt}
+.card.one .n{width:16pt;height:16pt;flex:0 0 16pt;font-size:8.5pt}
+.card.one .more{margin-top:auto;font-size:8.4pt}
 .card{border-radius:10pt;border:0.75pt solid;border-top:3.2pt solid;padding:15pt 14pt 13pt;display:flex;flex-direction:column}
 .rv{background:#F9E8DF;border-color:#F0D2C6;border-top-color:#D27F65}
 .yc{background:#E0EFF9;border-color:#C9E0F1;border-top-color:#599DCC}
@@ -36,35 +50,26 @@ body{width:595.92pt;height:288pt;background:#F5F5FA;position:relative;overflow:h
 </style>
 </head>
 <body>
-<p class="intro">Three-day public speaking, critical thinking and debate camps for ages 11 to 19. Both sessions follow the same arc, pitched for each age: Day 1 confidence and public speaking, Day 2 critical thinking, Day 3 debate. Every day runs from 9am to 5pm.</p>
+<p class="intro">A three-day public speaking, critical thinking and debate camp for young students and young adults aged 16 to 25, on 28 – 30 December: Day 1 confidence and public speaking, Day 2 critical thinking, Day 3 debate. Every day runs from 9am to 5pm.</p>
 <div class="cards">
-  <div class="card rv">
-    <span class="lab">Session 1 · Mon – Wed</span>
-    <span class="name">Rising Voices</span>
-    <span class="ages">Ages 11–15</span>
-    <span class="date">21 – 23 Dec 2026</span>
-    <div class="rule"></div>
-    <p class="desc">For beginners: public speaking first, then critical thinking and debate.</p>
-    <ul class="days">
-      <li><span class="n n1">1</span>Find your voice</li>
-      <li><span class="n n2">2</span>See every side</li>
-      <li><span class="n n3">3</span>Speak for the world</li>
-    </ul>
-    <span class="more">Full schedule · page 2</span>
-  </div>
-  <div class="card yc">
-    <span class="lab">Session 2 · Mon – Wed</span>
-    <span class="name">Young Champions</span>
-    <span class="ages">Ages 16–19</span>
-    <span class="date">28 – 30 Dec 2026</span>
-    <div class="rule"></div>
-    <p class="desc">For experienced speakers: more debate, on real issues.</p>
-    <ul class="days">
-      <li><span class="n n1">1</span>Speak with purpose</li>
-      <li><span class="n n2">2</span>Think like a policymaker</li>
-      <li><span class="n n3">3</span>Debate to decide</li>
-    </ul>
-    <span class="more">Full schedule · page 3</span>
+  <div class="card yc one">
+    <div class="col">
+      <span class="lab">Mon – Wed · Ages 16–25</span>
+      <span class="name">Young Champions</span>
+      <span class="ages">Young students and young adults</span>
+      <span class="date">28 – 30 Dec 2026</span>
+      <div class="rule"></div>
+      <p class="desc">Public speaking, critical thinking and debate, on real issues. Every day runs from 9am to 5pm at TEDOH, Kuala Lumpur.</p>
+    </div>
+    <div class="col">
+      <span class="lab">The three days</span>
+      <ul class="days">
+        <li><span class="n n1">1</span>Speak with purpose</li>
+        <li><span class="n n2">2</span>Think like a policymaker</li>
+        <li><span class="n n3">3</span>Debate to decide</li>
+      </ul>
+      <span class="more">Full schedule · page 2</span>
+    </div>
   </div>
 </div>
 </body>
