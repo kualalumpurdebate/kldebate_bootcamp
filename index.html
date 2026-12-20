@@ -29,6 +29,8 @@ a{color:#344596}a:hover{color:#232F6E}
 .kd-track{display:flex;width:max-content;animation-name:kd-marquee-ltr;animation-timing-function:linear;animation-iteration-count:infinite}
 .kd-marquee:hover .kd-track{animation-play-state:paused}
 @keyframes kd-marquee-ltr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes kd-marquee-rtl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.kd-track.kd-rtl{animation-name:kd-marquee-rtl}
 @media (prefers-reduced-motion: reduce){.kd-track{animation:none}}
 .kd-net-item{flex:0 0 auto;width:200px;height:104px;margin-right:56px;display:flex;align-items:center;justify-content:center}
 .kd-net-item img{max-width:200px;max-height:92px;object-fit:contain;display:block}
@@ -737,6 +739,32 @@ img{max-width:100%}
       </div>
       <div class="kd-stripe" style="border-radius: 20px; background: #FFFFFF; padding: clamp(8px, 2vw, 24px)"><script async src="https://js.stripe.com/v3/pricing-table.js"></script><stripe-pricing-table pricing-table-id="prctbl_1UdMG1PwAVpYLYZapanCb5gv" publishable-key="pk_live_51UVkacPwAVpYLYZa4HWnOyZseXLApwT7yGTsVIyuMVqDLfXrJ10x12S7rUCvAVsdlgUqeL5PampTEt8mc9jnOd8C00AfVamsSs"></stripe-pricing-table></div>
       <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #5A6080">Registering a school group? See the <a href="school-package.html">School Package</a>. Questions before you pay? Email <a href="mailto:kualalumpurdebate@gmail.com">kualalumpurdebate@gmail.com</a>.</p>
+    </div>
+  </section>
+
+  <!-- MOMENTS: photo strip that loops right to left -->
+  <section id="moments" aria-label="Moments from KL Debate sessions" style="background: #FFFFFF; border-top: 1px solid #E3E6F2">
+    <div style="max-width: 1200px; margin: 0 auto; padding: clamp(56px, 7vw, 88px) clamp(20px, 5vw, 64px) 28px; display: flex; flex-direction: column; gap: 12px">
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #344596">Inside KL Debate</span>
+      <h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.02em; color: #121633">What you will practise.</h2>
+    </div>
+    <div class="kd-marquee" style="padding: 8px 0 clamp(56px, 7vw, 88px)">
+      <div class="kd-track kd-rtl" style="animation-duration: 45s">
+          <div style="flex: 0 0 auto; width: clamp(200px, 24vw, 300px); aspect-ratio: 1 / 1; margin-right: 16px; border-radius: 18px; overflow: hidden; background: #E3E6F2"><img src="assets/moment-1.jpg" alt="KL Debate session: Policy making" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+          <div style="flex: 0 0 auto; width: clamp(200px, 24vw, 300px); aspect-ratio: 1 / 1; margin-right: 16px; border-radius: 18px; overflow: hidden; background: #E3E6F2"><img src="assets/moment-2.jpg" alt="KL Debate session: Public speaking, KL Debate at Teroka Sabah Cohort IV" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+          <div style="flex: 0 0 auto; width: clamp(200px, 24vw, 300px); aspect-ratio: 1 / 1; margin-right: 16px; border-radius: 18px; overflow: hidden; background: #E3E6F2"><img src="assets/moment-3.jpg" alt="KL Debate session: World around us" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+          <div style="flex: 0 0 auto; width: clamp(200px, 24vw, 300px); aspect-ratio: 1 / 1; margin-right: 16px; border-radius: 18px; overflow: hidden; background: #E3E6F2"><img src="assets/moment-4.jpg" alt="KL Debate session: Debate simulation" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+          <div style="flex: 0 0 auto; width: clamp(200px, 24vw, 300px); aspect-ratio: 1 / 1; margin-right: 16px; border-radius: 18px; overflow: hidden; background: #E3E6F2"><img src="assets/moment-5.jpg" alt="KL Debate session: Elevator pitch" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+          <div style="flex: 0 0 auto; width: clamp(200px, 24vw, 300px); aspect-ratio: 1 / 1; margin-right: 16px; border-radius: 18px; overflow: hidden; background: #E3E6F2"><img src="assets/moment-6.jpg" alt="KL Debate session: Critical thinking" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+          <div style="flex: 0 0 auto; width: clamp(200px, 24vw, 300px); aspect-ratio: 1 / 1; margin-right: 16px; border-radius: 18px; overflow: hidden; background: #E3E6F2"><img src="assets/moment-7.jpg" alt="KL Debate session: Policy making" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+          <div aria-hidden="true" style="flex: 0 0 auto; width: clamp(200px, 24vw, 300px); aspect-ratio: 1 / 1; margin-right: 16px; border-radius: 18px; overflow: hidden; background: #E3E6F2"><img src="assets/moment-1.jpg" alt="" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+          <div aria-hidden="true" style="flex: 0 0 auto; width: clamp(200px, 24vw, 300px); aspect-ratio: 1 / 1; margin-right: 16px; border-radius: 18px; overflow: hidden; background: #E3E6F2"><img src="assets/moment-2.jpg" alt="" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+          <div aria-hidden="true" style="flex: 0 0 auto; width: clamp(200px, 24vw, 300px); aspect-ratio: 1 / 1; margin-right: 16px; border-radius: 18px; overflow: hidden; background: #E3E6F2"><img src="assets/moment-3.jpg" alt="" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+          <div aria-hidden="true" style="flex: 0 0 auto; width: clamp(200px, 24vw, 300px); aspect-ratio: 1 / 1; margin-right: 16px; border-radius: 18px; overflow: hidden; background: #E3E6F2"><img src="assets/moment-4.jpg" alt="" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+          <div aria-hidden="true" style="flex: 0 0 auto; width: clamp(200px, 24vw, 300px); aspect-ratio: 1 / 1; margin-right: 16px; border-radius: 18px; overflow: hidden; background: #E3E6F2"><img src="assets/moment-5.jpg" alt="" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+          <div aria-hidden="true" style="flex: 0 0 auto; width: clamp(200px, 24vw, 300px); aspect-ratio: 1 / 1; margin-right: 16px; border-radius: 18px; overflow: hidden; background: #E3E6F2"><img src="assets/moment-6.jpg" alt="" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+          <div aria-hidden="true" style="flex: 0 0 auto; width: clamp(200px, 24vw, 300px); aspect-ratio: 1 / 1; margin-right: 16px; border-radius: 18px; overflow: hidden; background: #E3E6F2"><img src="assets/moment-7.jpg" alt="" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+      </div>
     </div>
   </section>
 
